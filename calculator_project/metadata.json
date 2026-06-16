@@ -1,0 +1,6 @@
+{
+  "name": "Calculator",
+  "description": "A elegant, clean, high-contrast calculator supporting standard arithmetic, percentages, backspacing, and a calculation history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

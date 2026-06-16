@@ -1,0 +1,22 @@
+workflows:
+  android-release:
+    name: KidChart CareHub - Android Release
+    max_build_duration: 60
+    environment:
+      java: 17
+      node: 18
+    scripts:
+      - name: Install dependencies
+        script: npm install
+      - name: Build React app
+        script: npm run build
+      - name: Copy web assets to Android
+        script: npx cap copy android
+      - name: Build Android AAB
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+      - android/app/build/outputs/apk/release/*.apk
